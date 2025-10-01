@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./output.css" rel="stylesheet" />
+  </head>
+  <body>
+    <main
+      class="min-h-dvh bg-gradient-to-br from-slate-50 to-slate-100 text-slate-800"
+    >
+      <section class="mx-auto max-w-3xl px-4 py-10 sm:py-14 md:py-16">
+        <header class="mb-8 sm:mb-10">
+          <h1
+            class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+          >
+            Calculadora de TMB
+          </h1>
+          <p class="mt-2 text-slate-600">
+            Estime sua Taxa de Metabolismo Basal (Mifflin-St Jeor) e,
+            opcionalmente, o gasto calórico diário com base no nível de
+            atividade.
+          </p>
+        </header>
+
+        <div
+          class="rounded-xl bg-white p-5 sm:p-6 md:p-8 shadow-sm ring-1 ring-slate-200"
+        >
+          <form id="tmbForm" class="grid grid-cols-1 gap-5 sm:gap-6">
+            <div class="grid grid-cols-1 gap-2">
+              <label class="text-sm font-medium text-slate-700">Sexo</label>
+              <div
+                class="flex flex-wrap gap-4"
+                role="radiogroup"
+                aria-label="Sexo"
+              >
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="sexo"
+                    value="homem"
+                    class="h-4 w-4 text-indigo-600 border-slate-300"
+                  />
+                  <span class="text-sm text-slate-700">Homem</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="sexo"
+                    value="mulher"
+                    class="h-4 w-4 text-indigo-600 border-slate-300"
+                  />
+                  <span class="text-sm text-slate-700">Mulher</span>
+                </label>
+              </div>
+              <p id="erro-sexo" class="hidden text-sm text-rose-600"></p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4">
+              <div class="grid gap-2">
+                <label for="idade" class="text-sm font-medium text-slate-700"
+                  >Idade (anos)</label
+                >
+                <input
+                  id="idade"
+                  name="idade"
+                  type="number"
+                  inputmode="numeric"
+                  min="10"
+                  max="120"
+                  step="1"
+                  placeholder="ex.: 30"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none ring-0 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                />
+                <p id="erro-idade" class="hidden text-sm text-rose-600"></p>
+              </div>
+              <div class="grid gap-2">
+                <label for="peso" class="text-sm font-medium text-slate-700"
+                  >Peso (kg)</label
+                >
+                <input
+                  id="peso"
+                  name="peso"
+                  type="number"
+                  inputmode="decimal"
+                  min="20"
+                  max="400"
+                  step="0.1"
+                  placeholder="ex.: 70.5"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none ring-0 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                />
+                <p id="erro-peso" class="hidden text-sm text-rose-600"></p>
+              </div>
+              <div class="grid gap-2">
+                <label for="altura" class="text-sm font-medium text-slate-700"
+                  >Altura (cm)</label
+                >
+                <input
+                  id="altura"
+                  name="altura"
+                  type="number"
+                  inputmode="decimal"
+                  min="80"
+                  max="250"
+                  step="0.1"
+                  placeholder="ex.: 175"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none ring-0 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                />
+                <p id="erro-altura" class="hidden text-sm text-rose-600"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2">
+              <label for="atividade" class="text-sm font-medium text-slate-700"
+                >Nível de atividade (opcional)</label
+              >
+              <select
+                id="atividade"
+                name="atividade"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none ring-0 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+              >
+                <option value="">— Selecionar —</option>
+                <option value="1.2">Sedentário (1,2)</option>
+                <option value="1.375">Levemente ativo (1,375)</option>
+                <option value="1.55">Moderadamente ativo (1,55)</option>
+                <option value="1.725">Muito ativo (1,725)</option>
+                <option value="1.9">Extremamente ativo (1,9)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              >
+                Calcular
+              </button>
+              <button
+                type="button"
+                id="limpar"
+                class="inline-flex items-center justify-center rounded-lg bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-800 shadow-sm transition hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2"
+              >
+                Limpar
+              </button>
+            </div>
+
+            <div
+              id="alerta"
+              class="hidden rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800"
+            ></div>
+
+            <div
+              id="resultado"
+              class="hidden rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5"
+            >
+              <h2 class="text-lg font-semibold text-slate-900">Resultado</h2>
+              <div class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div class="rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                  <p class="text-xs uppercase tracking-wide text-slate-500">
+                    TMB
+                  </p>
+                  <p
+                    id="tmbValor"
+                    class="mt-1 text-2xl font-bold text-slate-900"
+                  >
+                    —
+                  </p>
+                  <p class="text-xs text-slate-500">kcal/dia</p>
+                </div>
+                <div class="rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                  <p class="text-xs uppercase tracking-wide text-slate-500">
+                    Gasto diário estimado
+                  </p>
+                  <p
+                    id="gastoValor"
+                    class="mt-1 text-2xl font-bold text-slate-900"
+                  >
+                    —
+                  </p>
+                  <p class="text-xs text-slate-500">kcal/dia</p>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <p class="mt-6 text-xs text-slate-500">
+            Fórmula Mifflin–St Jeor: homens = 10×peso + 6,25×altura − 5×idade +
+            5; mulheres = 10×peso + 6,25×altura − 5×idade − 161. Resultados são
+            estimativas e não substituem orientação profissional.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById("tmbForm");
+      const alerta = document.getElementById("alerta");
+      const resultado = document.getElementById("resultado");
+      const tmbValor = document.getElementById("tmbValor");
+      const gastoValor = document.getElementById("gastoValor");
+      const limparBtn = document.getElementById("limpar");
+
+      const erroSexo = document.getElementById("erro-sexo");
+      const erroIdade = document.getElementById("erro-idade");
+      const erroPeso = document.getElementById("erro-peso");
+      const erroAltura = document.getElementById("erro-altura");
+
+      function showError(elemento, mensagem) {
+        elemento.textContent = mensagem;
+        elemento.classList.remove("hidden");
+      }
+
+      function clearError(elemento) {
+        elemento.textContent = "";
+        elemento.classList.add("hidden");
+      }
+
+      function calcularTMB(sexo, pesoKg, alturaCm, idadeAnos) {
+        const base = 10 * pesoKg + 6.25 * alturaCm - 5 * idadeAnos;
+        if (sexo === "homem") return base + 5;
+        return base - 161; // mulher
+      }
+
+      function formatNumber(valor) {
+        return new Intl.NumberFormat("pt-BR", {
+          maximumFractionDigits: 0,
+        }).format(valor);
+      }
+
+      function resetResultado() {
+        tmbValor.textContent = "—";
+        gastoValor.textContent = "—";
+        resultado.classList.add("hidden");
+      }
+
+      limparBtn.addEventListener("click", () => {
+        form.reset();
+        alerta.classList.add("hidden");
+        alerta.textContent = "";
+        clearError(erroSexo);
+        clearError(erroIdade);
+        clearError(erroPeso);
+        clearError(erroAltura);
+        resetResultado();
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        alerta.classList.add("hidden");
+        alerta.textContent = "";
+        clearError(erroSexo);
+        clearError(erroIdade);
+        clearError(erroPeso);
+        clearError(erroAltura);
+
+        const sexo = new FormData(form).get("sexo");
+        const idade = Number(
+          (document.getElementById("idade").value || "").replace(",", ".")
+        );
+        const peso = Number(
+          (document.getElementById("peso").value || "").replace(",", ".")
+        );
+        const altura = Number(
+          (document.getElementById("altura").value || "").replace(",", ".")
+        );
+        const atividadeStr = document.getElementById("atividade").value;
+        const atividade = atividadeStr ? Number(atividadeStr) : null;
+
+        let valido = true;
+
+        if (!sexo) {
+          showError(erroSexo, "Selecione uma opção.");
+          valido = false;
+        }
+
+        if (!Number.isFinite(idade) || idade < 10 || idade > 120) {
+          showError(erroIdade, "Informe uma idade entre 10 e 120.");
+          valido = false;
+        }
+
+        if (!Number.isFinite(peso) || peso < 20 || peso > 400) {
+          showError(erroPeso, "Informe um peso entre 20 e 400 kg.");
+          valido = false;
+        }
+
+        if (!Number.isFinite(altura) || altura < 80 || altura > 250) {
+          showError(erroAltura, "Informe uma altura entre 80 e 250 cm.");
+          valido = false;
+        }
+
+        if (!valido) {
+          resetResultado();
+          alerta.textContent = "Revise os campos destacados e tente novamente.";
+          alerta.classList.remove("hidden");
+          return;
+        }
+
+        const tmb = calcularTMB(sexo, peso, altura, idade);
+        const tmbArred = Math.round(tmb);
+        tmbValor.textContent = formatNumber(tmbArred);
+
+        if (atividade) {
+          const gasto = Math.round(tmb * atividade);
+          gastoValor.textContent = formatNumber(gasto);
+        } else {
+          gastoValor.textContent = "—";
+        }
+
+        resultado.classList.remove("hidden");
+        resultado.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    </script>
+  </body>
+</html>

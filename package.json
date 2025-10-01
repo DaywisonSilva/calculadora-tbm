@@ -1,0 +1,26 @@
+{
+  "name": "calculadora-tbm",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "generate-tailwind": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch",
+    "start": "npx concurrently \"npm run generate-tailwind\" \"npx live-server ./src --port=5500\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DaywisonSilva/calculadora-tbm.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DaywisonSilva/calculadora-tbm/issues"
+  },
+  "homepage": "https://github.com/DaywisonSilva/calculadora-tbm#readme",
+  "description": "",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.13",
+    "tailwindcss": "^4.1.13"
+  }
+}
